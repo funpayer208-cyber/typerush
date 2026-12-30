@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТайпРаш — тренажёр скоростной печати на русском и английском</title>
+  <meta name="description" content="Игровой тренажёр слепой печати: русский и английский языки, подсказки для пальцев, гонка с соперником, рекорды и уровни.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23131c36'/%3E%3Ctext y='.9em' x='50%25' text-anchor='middle' font-size='64'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M8 16h8"/></svg>
+        </span>
+        <span class="brand-name">Тайп<em>Раш</em></span>
+      </div>
+      <div class="top-actions">
+        <span class="top-note">слепая печать · русский и английский</span>
+        <button type="button" class="icon-btn" id="soundBtn" aria-label="Выключить звук" title="Звук">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ЭКРАН НАСТРОЕК -->
+      <section id="setupScreen" class="screen">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Тренажёр скоростной печати</div>
+          <h1>Печатай быстрее.<br> <span class="grad">Играючи.</span></h1>
+          <p class="lead">Русский и английский, подсказки для пальцев и гонка с соперником — всё, чтобы слепая печать стала привычкой.</p>
+        </div>
+
+        <div class="setup-grid">
+          <div class="card settings-card">
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Язык</span>
+                <span class="field-hint">В режиме «Микс» слова и фразы чередуются</span>
+              </div>
+              <div class="seg" data-setting="lang" role="group" aria-label="Язык">
+                <button type="button" data-value="ru"><span class="seg-flag">РУ</span>Русский</button>
+                <button type="button" data-value="en"><span class="seg-flag">EN</span>English</button>
+                <button type="button" data-value="mix"><span class="seg-flag">РУ/EN</span>Микс</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Текст</span>
+                <span class="field-hint">Слова — разминка, фразы — ближе к живой речи</span>
+              </div>
+              <div class="seg" data-setting="textMode" role="group" aria-label="Тип текста">
+                <button type="button" data-value="words">Слова</button>
+                <button type="button" data-value="phrases">Фразы</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Испытание</span>
+                <span class="field-hint">На время или наперегонки с ботом</span>
+              </div>
+              <div class="seg" data-setting="challenge" role="group" aria-label="Испытание">
+                <button type="button" data-value="15">15 сек</button>
+                <button type="button" data-value="30">30 сек</button>
+                <button type="button" data-value="60">60 сек</button>
+                <button type="button" data-value="race">🏁 Гонка</button>
+              </div>
+            </div>
+
+            <div class="field hidden" id="botField">
+              <div class="field-head">
+                <span class="field-label">Соперник</span>
+                <span class="field-hint">Скорость бота, знаков в минуту</span>
+              </div>
+              <div class="seg" data-setting="bot" role="group" aria-label="Соперник">
+                <button type="button" data-value="easy">🐢 Улитка <small>85</small></button>
+                <button type="button" data-value="medium">🐇 Заяц <small>150</small></button>
+                <button type="button" data-value="hard">🐆 Леопард <small>220</small></button>
+              </div>
+            </div>
+
+            <label class="toggle">
+              <input type="checkbox" id="keyboardToggle">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="toggle-text">
+                <strong>Клавиатура и подсказки</strong>
+                <small>Подсветка следующей клавиши, Shift и нужного пальца</small>
+              </span>
+            </label>
+
+            <button type="button" class="btn primary big" id="startBtn">
+              <span id="startBtnText">Начать тренировку</span>
+              <kbd>Enter</kbd>
+            </button>
+          </div>
+
+          <aside class="card progress-card" aria-label="Твой прогресс">
+            <div class="level-head">
+              <div class="level-badge" id="levelBadge">1</div>
+              <div class="level-text">
+                <div class="level-rank" id="levelRank">🌱 Новичок</div>
+                <div class="level-sub" id="levelXp">0 / 200 XP</div>
+              </div>
+            </div>
+            <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+
+            <div class="panel-title">Личные рекорды <span>зн/мин</span></div>
+            <div class="bests">
+              <div class="best" data-lang="ru"><span class="best-lang">РУС</span><strong id="best-ru">—</strong><small id="best-ru-sub">нет результата</small></div>
+              <div class="best" data-lang="en"><span class="best-lang">ENG</span><strong id="best-en">—</strong><small id="best-en-sub">нет результата</small></div>
+              <div class="best" data-lang="mix"><span class="best-lang">МИКС</span><strong id="best-mix">—</strong><small id="best-mix-sub">нет результата</small></div>
+            </div>
+
+            <div class="panel-title">Последние тренировки</div>
+            <div class="history" id="historyList"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ЭКРАН ТРЕНИРОВКИ -->
+      <section id="gameScreen" class="screen hidden">
+        <div class="card game-card">
+          <div class="game-meta">
+            <span class="game-info" id="gameMeta"></span>
+            <button type="button" class="link-btn" id="quitBtn">Выйти <kbd>Esc</kbd></button>
+          </div>
+
+          <div class="hud" aria-live="off">
+            <div class="hud-item">
+              <div class="hud-value" id="hudTime">0:30</div>
+              <div class="hud-label" id="hudTimeLabel">осталось</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-value" id="hudSpeed">0</div>
+              <div class="hud-label">зн/мин</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-value" id="hudAcc">100%</div>
+              <div class="hud-label">точность</div>
+            </div>
+            <div class="hud-item" id="comboItem">
+              <div class="hud-value" id="hudCombo">0</div>
+              <div class="hud-label" id="hudComboLabel">комбо</div>
+            </div>
+          </div>
+
+          <div class="race hidden" id="raceLanes">
+            <div class="lane">
+              <div class="lane-top"><span class="lane-name">Ты</span><span class="lane-pct" id="playerPct">0%</span></div>
+              <div class="lane-track">
+                <div class="lane-dash"></div>
+                <div class="lane-runner" id="playerRunner">🚀</div>
+                <div class="lane-flag">🏁</div>
+              </div>
+            </div>
+            <div class="lane bot">
+              <div class="lane-top"><span class="lane-name" id="botName">Соперник</span><span class="lane-pct" id="botPct">0%</span></div>
+              <div class="lane-track">
+                <div class="lane-dash"></div>
+                <div class="lane-runner" id="botRunner">🐢</div>
+                <div class="lane-flag">🏁</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-viewport" id="textViewport">
+            <div class="text-inner" id="textInner"></div>
+          </div>
+
+          <div class="start-hint" id="startHint">Начни печатать — отсчёт стартует с первой клавиши</div>
+          <p class="touch-note">Для тренировки нужна физическая клавиатура — открой игру на компьютере 💻</p>
+
+          <div class="keyboard-wrap" id="keyboardWrap">
+            <div class="key-hint" id="keyHint"></div>
+            <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+          </div>
+
+          <div class="layout-alert hidden" id="layoutAlert" role="status"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ОКНО РЕЗУЛЬТАТОВ -->
+  <div class="overlay hidden" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="card result-card">
+      <div class="result-head">
+        <div class="result-emoji" id="resultEmoji" aria-hidden="true">🏁</div>
+        <div class="result-titles">
+          <h2 id="resultTitle">Результат</h2>
+          <p id="resultSub"></p>
+        </div>
+        <div class="result-badges">
+          <div class="badge record hidden" id="recordBadge">🏆 Новый рекорд!</div>
+          <div class="badge levelup hidden" id="levelUpBadge">⬆ Новый уровень!</div>
+        </div>
+      </div>
+
+      <div class="result-main">
+        <div class="result-big">
+          <span class="result-big-value" id="resSpeed">0</span>
+          <span class="result-big-label">зн/мин</span>
+          <span class="result-big-sub" id="resWpm">≈ 0 WPM</span>
+        </div>
+        <div class="result-side">
+          <div class="result-stat"><span>Точность</span><strong id="resAcc">0%</strong></div>
+          <div class="result-stat"><span id="resTimeLabel">Время</span><strong id="resTime">0:00</strong></div>
+          <div class="result-stat"><span>Ошибки</span><strong id="resErrors">0</strong></div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <canvas id="speedChart" aria-label="График скорости по секундам" role="img"></canvas>
+      </div>
+
+      <div class="result-details">
+        <div class="detail"><span>Макс. комбо</span><strong id="resCombo">0</strong></div>
+        <div class="detail"><span>Стабильность</span><strong id="resConsistency">—</strong></div>
+        <div class="detail"><span>Символов верно</span><strong id="resChars">0</strong></div>
+        <div class="detail"><span>Заработано</span><strong id="resXp">+0 XP</strong></div>
+      </div>
+
+      <div class="xp-result">
+        <div class="xp-result-top">
+          <span id="xpLevelText">Ур. 1 · Новичок</span>
+          <span id="xpProgressText">0 / 200 XP</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="resXpFill"></div></div>
+      </div>
+
+      <div class="mistakes hidden" id="mistakesWrap">
+        <span class="mistakes-title">Частые ошибки:</span>
+        <div class="mistakes-list" id="mistakesList"></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="againBtn">Ещё раз <kbd>Enter</kbd></button>
+        <button type="button" class="btn ghost" id="settingsBtn">Настройки</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data-ru.js"></script>
+  <script src="js/data-en.js"></script>
+  <script src="js/keyboard-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>
